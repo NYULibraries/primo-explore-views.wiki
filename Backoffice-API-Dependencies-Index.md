@@ -19,7 +19,7 @@
 
 (scheduling potential deprecation as OVP matures)
 
-* Possibly code tables defining section headers (e.g. `nui.getit.tab1_check`) -- current implementation avoids this.
+* Uses code tables defining section headers (e.g. `nui.getit.tab1_check`) -- current implementation uses `brief.results.tabs.details` - [see line](https://github.com/NYULibraries/primo-explore-getit-to-link-resolver/blob/6adff184a5dd3ca11f81119655730954f2649667/src/js/controllers/getitToLinkResolverFullController.js#L11).
 
 ### [`primo-explore-nyu-eshelf`](https://github.com/NYULibraries/primo-explore-nyu-eshelf)
 
