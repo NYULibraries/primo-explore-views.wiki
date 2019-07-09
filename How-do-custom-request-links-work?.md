@@ -94,4 +94,4 @@ If fetching the patron's data fails (most likely due to a PDS issue), this messa
 
 ### `Retrieving request options...`
 
-While the patron's data is loading, this message is shown. This will likely occur so fast that the message will not be visible to the web user. If this is visible for an extended period of time, this is a potential sign that of PDS performance issues.
+While the patron's data is loading, this message is shown. This will likely occur so fast that the message will not be visible to the web user. If this is visible for an extended period of time, this is a potential sign of PDS performance issues.
