@@ -24,11 +24,74 @@ Triggers a login via Primo
 
 Explanation of when buttons are hidden/shown
 
+## Unavailable definition
+  * If a traditional, single-volume item, all the holdings corresponding to an item is considered unavailable if all other holdings within the currently displayed OvP library is also unavailable. If one or more are available, 
+  * If a multi-volume item, then each volume is considered individually. The default `Request` button from Primo is shown.
+  * A holding is considered unavailable when any of the following patterns in `itemFields` are matched:  
+    ```js
+    /Requested/g  // 'Requested' appears anywhere in the string
+    /\d{2}\/\d{2}\/\d{2}/g, // dd/dd/dd appears anywhere in the string
+    'Requested'
+    'Billed as Lost'
+    'Claimed Returned'
+    'In Processing'
+    'In Transit'
+    'On Hold'
+    'Request ILL'
+    'On Order'
+    ```
+
 ## `Request`
 Whether or not a request button is shown is defined by two layers of implementation. Primo generally shows the button for records depending on whether a user is able to recall items, and whether those items are available or unavailable. However, additional frontend logic has been implemented to hide these buttons under certain circumstances.
 
 1) If no user is logged in, all default request buttons are hidden.
-2) If the user is an NYUSH patron, show the default `Request` buttons.
+2) Otherwise, if the user is an NYUSH patron, show the default `Request` buttons.
+    * NYUSH patron statuses: `"20", "21", "22", "23"`
 3) Otherwise, hide the default `Request` buttons for 'unavailable' holdings.
-  * If a traditional, single-volume item, all the holdings corresponding to an item is considered unavailable if all other holdings within the currently displayed OvP library is also unavailable. If one or more are available, 
-  * If a multi-volume item, then each volume is considered individually. The default `Request` button from Primo is shown.
+
+## `Request E-ZBorrow`
+
+1) If the patron is not logged in, do not show.
+2) Otherwise, if an authorized E-ZBorrow patron and the holding is considered 'unavailable' and the holding is considered a physical book, then show.
+    * Authorized statuses:
+      ```
+      "50", "51", "52", "53", "54", "55", "56", "57", "58", "60", "61", "62", "63", "65", "66", "80", "81", "82", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41
+      ```
+    * A holding is considered a physical book if `pnx.addata.ristype` is `BOOK` or `BOOKS`
+
+## `Request ILL`
+
+1) If the patron is not logged in, do not show.
+2) Otherwise, if the E-ZBorrow criteria has already been fulfilled, do not show.
+3) Otherwise, if an authorized ILL patron and the holding is considered 'unavailable', then show.
+    * Authorized statuses:
+      ```
+      "20", "21", "22", "23", "30", "31", "32", "34", "35", "37", "50", "51", "52", "53", "54", "55", "56", "57", "58", "60", "61", "62", "63", "65", "66", "80", "81", "82", "89"
+      ```
+
+## `Schedule a video loan`
+
+1) If the patron is not logged in, do not show.
+2) Otherwise, if the patron is eligible for AFC scheduling AND the item is held in Bobst Avery Fisher Center (`BAFC`), then show.
+    * Authorized statuses:
+      ```
+      "03", "05", "10", "12", "20", "21", "30", "32", "50", "52", "53", "54", "61", "62", "70", "80", "89", "90"
+      ```
+## `Login to see request options`
+
+If the patron is not logged in, show.
+
+
+## Other messages
+
+### `Request not available.`
+
+If no buttons are shown, then the text from the Primo backend corresponding to `item.request.blocked` is shown.
+
+### `Unable to retrieve request options`
+
+If fetching the patron's data fails (most likely due to a PDS issue), this message is shown
+
+### `Retrieving request options...`
+
+While the patron's data is loading, this message is shown. This will likely occur so fast that the message will not be visible to the user. Or, PDS is possibly acting particularly slowly.
