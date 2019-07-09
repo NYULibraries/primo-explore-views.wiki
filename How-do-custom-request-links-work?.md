@@ -1,6 +1,6 @@
 # Request Button Functionality
 
-What buttons is it possible to show? What do they do?
+What are the buttons? What do they do?
 
 ## `Request`
 Recall action defined by Primo
