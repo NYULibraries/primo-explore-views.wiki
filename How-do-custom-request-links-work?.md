@@ -25,8 +25,6 @@ Triggers a login via Primo
 Explanation of when buttons are hidden/shown
 
 ## Unavailable definition
-  * If a traditional, single-volume item, all the holdings corresponding to an item is considered unavailable if all other holdings within the currently displayed OvP library is also unavailable. If one or more are available, 
-  * If a multi-volume item, then each volume is considered individually. The default `Request` button from Primo is shown.
   * A holding is considered unavailable when any of the following patterns in `itemFields` are matched:  
     ```js
     /Requested/g  // 'Requested' appears anywhere in the string
@@ -40,12 +38,14 @@ Explanation of when buttons are hidden/shown
     'Request ILL'
     'On Order'
     ```
+  * For a traditional, single-volume item, the availability is considered collectively within the currently viewed library in OvP. All the holdings corresponding to an item are considered unavailable if each other holdings within the currently displayed OvP library is also unavailable.
+  * For a multi-volume item, then each volume/holding is considered individually.
 
 ## `Request`
-Whether or not a request button is shown is defined by two layers of implementation. Primo generally shows the button for records depending on whether a user is able to recall items, and whether those items are available or unavailable. However, additional frontend logic has been implemented to hide these buttons under certain circumstances.
+Whether or not a request button is shown is defined by two layers of implementation. Primo generally shows the button for records depending on whether a patron is able to recall items, and whether those items are available or unavailable. However, additional frontend logic has been implemented to hide these buttons under certain circumstances.
 
-1) If no user is logged in, all default request buttons are hidden.
-2) Otherwise, if the user is an NYUSH patron, show the default `Request` buttons.
+1) If no patron is logged in, all default request buttons are hidden.
+2) Otherwise, if the patron is an NYUSH patron, show the default `Request` buttons.
     * NYUSH patron statuses: `"20", "21", "22", "23"`
 3) Otherwise, hide the default `Request` buttons for 'unavailable' holdings.
 
@@ -94,4 +94,4 @@ If fetching the patron's data fails (most likely due to a PDS issue), this messa
 
 ### `Retrieving request options...`
 
-While the patron's data is loading, this message is shown. This will likely occur so fast that the message will not be visible to the user. Or, PDS is possibly acting particularly slowly.
+While the patron's data is loading, this message is shown. This will likely occur so fast that the message will not be visible to the web user. If this is visible for an extended period of time, this is a potential sign that of PDS performance issues.
