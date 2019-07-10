@@ -6,7 +6,7 @@ Aleph's vanilla request form.
 (todo: screenshot)
 
 If the patron is from NYU Shanghai, show the default `Request` buttons if it is appropriate for the record.
-3) Otherwise, hide the default `Request` buttons for unavailable holdings.
+Otherwise, hide the default `Request` buttons for unavailable holdings.
 
 When the patron clicks this button, Primo displays a form for requesting the record.
 
