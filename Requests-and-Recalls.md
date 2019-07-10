@@ -1,6 +1,4 @@
-# Request buttons
-
-(todo: add picture)
+# Requests and Recalls
 
 ## `Request`
 Aleph's vanilla request form.
