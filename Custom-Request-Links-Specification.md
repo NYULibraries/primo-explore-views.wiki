@@ -1,6 +1,6 @@
 # Request Buttons
 
-What are the buttons? What do they do?
+What are the buttons? What do they do? What data drives their links?
 
 ## `Request`
 Recall action defined by Primo
@@ -8,6 +8,8 @@ Recall action defined by Primo
 * Opens a link in a new window: `https://login.library.nyu.edu/ezborrow/nyu?query=ti={title}&au={author}`
 * `title`: `pnx.adddata.btitle`
 * `author`: `pnx.addata.au`
+* When title and/or author or absent, the query string handles this accordingly.
+
 ## `Request ILL`
 * Opens a link in a new window: `https://ill.library.nyu.edu/illiad/illiad.dll/OpenURL?{openurl}`
 * `openurl`: `delivery.link` with `displayLabel`...
