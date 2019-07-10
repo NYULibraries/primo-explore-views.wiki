@@ -1,4 +1,4 @@
-# Request Button Functionality
+# Request Buttons
 
 What are the buttons? What do they do?
 
