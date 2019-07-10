@@ -1,3 +1,5 @@
+**Note**: TL;DR version of this documentation in ["Requests and Recalls" article](https://github.com/NYULibraries/primo-explore-views/wiki/Requests-and-Recalls)
+
 # Definitions
 
 ## Unavailable
