@@ -17,7 +17,7 @@ Request the record via E-ZBorrow
 
 (todo: screenshot)
 
-If the patron is authorized with E-ZBorrow privileges, the holding is considered 'unavailable', and the holding is a physical book, then show.
+If the patron is authorized with E-ZBorrow privileges, the holding is unavailable, and the holding is a physical book, then show.
 
 When the patron clicks this button, the browser opens the E-ZBorrow interface in a new window.
 
@@ -26,7 +26,7 @@ Request the record via ILL
 
 (todo: screenshot)
 
-If the E-ZBorrow criteria has already been fulfilled, do not show. Otherwise, if the patron is authorized with ILL privileges, and the holding is considered 'unavailable', then show.
+If the E-ZBorrow criteria has already been fulfilled, do not show. Otherwise, if the patron is authorized with ILL privileges, and the holding is considered unavailable, then show.
 
 When patron clicks this button, the browser opens the ILL interface with some pre-filled data in a new window.
 
