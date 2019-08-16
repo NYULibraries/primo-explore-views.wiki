@@ -26,9 +26,6 @@ Recall action defined by Primo
 
 If no patron is logged in, all default request buttons are hidden.
 
-Otherwise, if the patron is an NYUSH patron, show the default `Request` buttons.
-  * NYUSH patron statuses: `"20", "21", "22", "23"`
-
 Otherwise, hide the default `Request` buttons for 'unavailable' holdings.
 
 ## `Request E-ZBorrow`
