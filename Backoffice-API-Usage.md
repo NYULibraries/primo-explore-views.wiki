@@ -54,7 +54,7 @@ Note: Usage is handled in implementor's configuration files, not the module itse
 
 #### ILL link
 
-* `item.delivery.GetIt2.link` for Open URL
+* `item.delivery.link` -- an array of links; match `link.displayLabel.llnXX` to get corresponding `link.linkURL`) for Open URL
 
 #### AFC
 
